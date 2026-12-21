@@ -58,8 +58,17 @@ main() {
 
   [ -z "$layers" ] || export MISE_ENV="$layers"
 
+  # mise will not replace real files with links, so the real run moves these aside.
+  local shell_files=".zshenv .zprofile .zshrc" file backup
+
   if [ -n "$dry_run" ]; then
-    MISE_CONFIG_DIR="$repo" "$mise" bootstrap --dry-run
+    for file in $shell_files; do
+      if [ -e "$HOME/$file" ] && [ ! -L "$HOME/$file" ]; then
+        echo "would back up ~/$file before linking the new one"
+      fi
+    done
+    # --force-dotfiles only stops the preview halting on those files; a dry run changes nothing.
+    MISE_CONFIG_DIR="$repo" "$mise" bootstrap --dry-run --force-dotfiles
     exit 0
   fi
 
@@ -75,9 +84,7 @@ main() {
     ln -s "$repo" "$link"
   fi
 
-  # mise will not replace real files with links, so move shell files aside.
-  local file backup
-  for file in .zshenv .zprofile .zshrc; do
+  for file in $shell_files; do
     if [ -e "$HOME/$file" ] && [ ! -L "$HOME/$file" ]; then
       backup="$HOME/$file.backup.$(date +%Y%m%d%H%M%S)"
       mv "$HOME/$file" "$backup"
