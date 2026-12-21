@@ -15,7 +15,6 @@ delta = "latest"       # readable git diffs
 github-cli = "latest"  # gh
 uv = "latest"          # fast Python packages and virtualenvs
 lazydocker = "latest"
-btop = "latest"
 fastfetch = "latest"
 # Shell
 starship = "latest"    # prompt
@@ -28,6 +27,7 @@ atuin = "latest"       # history search on Ctrl-R
 
 [bootstrap.packages]
 "brew:eza" = "latest"
+"brew:btop" = "latest" # mise's own btop package is Linux-only
 "brew:zsh-autosuggestions" = "latest"
 "brew:zsh-syntax-highlighting" = "latest"
 # Containers: Colima runs the VM, docker/compose/buildx are only the CLIs
