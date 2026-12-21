@@ -11,6 +11,16 @@ fzf = "latest"
 ripgrep = "latest"
 fd = "latest"
 bat = "latest"
+delta = "latest"       # readable git diffs
+github-cli = "latest"  # gh
+uv = "latest"          # fast Python packages and virtualenvs
+lazydocker = "latest"
+btop = "latest"
+fastfetch = "latest"
+# Shell
+starship = "latest"    # prompt
+zoxide = "latest"      # z <folder>
+atuin = "latest"       # history search on Ctrl-R
 # go = "latest"
 # rust = "stable"
 # ruby = "latest"
@@ -18,6 +28,8 @@ bat = "latest"
 
 [bootstrap.packages]
 "brew:eza" = "latest"
+"brew:zsh-autosuggestions" = "latest"
+"brew:zsh-syntax-highlighting" = "latest"
 # Containers: Colima runs the VM, docker/compose/buildx are only the CLIs
 "brew:colima" = "latest"
 "brew:docker" = "latest"
@@ -34,14 +46,14 @@ bat = "latest"
 [bootstrap.brew]
 adopt = true # never replace an app that is already installed
 
-[bootstrap.repos]
-"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
-
 # Sources are relative to this file. These are links, so edits apply immediately.
 [dotfiles]
 "~/.zshenv" = { source = "config/zsh/zshenv" }
 "~/.zprofile" = { source = "config/zsh/zprofile" }
 "~/.zshrc" = { source = "config/zsh/zshrc" }
+"~/.config/zsh/git-aliases.zsh" = { source = "config/zsh/git-aliases.zsh" }
+"~/.config/starship.toml" = { source = "config/starship/starship.toml" }
+"~/.config/git/config" = { source = "config/git/config" }
 "~/.config/nvim" = { source = "config/nvim" }
 "~/.config/ghostty" = { source = "config/ghostty" }
 "~/Library/Application Support/lazygit/config.yml" = { source = "config/lazygit/config.yml" }

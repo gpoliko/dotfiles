@@ -1,0 +1,10 @@
+# Shared git settings. Your name and email stay in ~/.gitconfig.
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+[merge]
+	conflictStyle = zdiff3

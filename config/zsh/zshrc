@@ -1,11 +1,5 @@
 export EDITOR="nvim"
 
-# Oh My Zsh
-export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="robbyrussell"
-plugins=(git)
-[ -f "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
-
 # History
 HISTSIZE=10000
 SAVEHIST=10000
@@ -13,8 +7,22 @@ HISTFILE="$HOME/.zsh_history"
 setopt HIST_FCNTL_LOCK HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
 unsetopt HIST_EXPIRE_DUPS_FIRST EXTENDED_HISTORY
 
+# Completion
+autoload -Uz compinit && compinit
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' menu select
+
 # Tools
 command -v mise >/dev/null && eval "$(mise activate zsh)"
+command -v starship >/dev/null && eval "$(starship init zsh)"
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+command -v fzf >/dev/null && source <(fzf --zsh)                         # Ctrl-T files, Alt-C folders
+command -v atuin >/dev/null && eval "$(atuin init zsh --disable-up-arrow)" # Ctrl-R history
+
+# Git aliases (gst, gco, gp...)
+export ZSH_CACHE_DIR="$HOME/.cache/zsh"
+[ -d "$ZSH_CACHE_DIR" ] || mkdir -p "$ZSH_CACHE_DIR"
+[ -f "$HOME/.config/zsh/git-aliases.zsh" ] && source "$HOME/.config/zsh/git-aliases.zsh"
 
 # Shell
 alias c="clear"
@@ -35,6 +43,13 @@ alias vimfig="v ~/.config/nvim"
 alias gtfig="v ~/.config/ghostty/config"
 alias zshfig="v ~/.zshrc.local"
 alias zshme="source ~/.zshrc"
+alias lzd="lazydocker"
+
+# Suggestions and highlighting as you type (highlighting must load last)
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  [ -f "/opt/homebrew/share/$plugin/$plugin.zsh" ] && source "/opt/homebrew/share/$plugin/$plugin.zsh"
+done
+unset plugin
 
 # Machine-only settings and secrets, not in git
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
