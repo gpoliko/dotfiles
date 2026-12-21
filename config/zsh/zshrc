@@ -47,7 +47,7 @@ alias fdsup="docker-compose up db redis storage -d"
 alias mifig="v ~/.config/mise/config.toml"
 alias vimfig="v ~/.config/nvim"
 alias gtfig="v ~/.config/ghostty/config"
-alias zshfig="v ~/.zshrc.local"
+alias zshfig="v ~/.zshrc"
 alias zshme="source ~/.zshrc"
 alias lzd="lazydocker"
 
