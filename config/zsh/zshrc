@@ -19,6 +19,12 @@ command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 command -v fzf >/dev/null && source <(fzf --zsh)                         # Ctrl-T files, Alt-C folders
 command -v atuin >/dev/null && eval "$(atuin init zsh --disable-up-arrow)" # Ctrl-R history
 
+# Theme: Tokyo Night
+[ -f "$HOME/.config/fzf/tokyonight_night.sh" ] && source "$HOME/.config/fzf/tokyonight_night.sh"
+[ -f "$HOME/.cache/bat/themes.bin" ] && export BAT_THEME="tokyonight_night" # also used by delta
+export EZA_CONFIG_DIR="$HOME/.config/eza"
+export LG_CONFIG_FILE="$HOME/Library/Application Support/lazygit/config.yml,$HOME/.config/lazygit/tokyonight_night.yml"
+
 # Git aliases (gst, gco, gp...)
 export ZSH_CACHE_DIR="$HOME/.cache/zsh"
 [ -d "$ZSH_CACHE_DIR" ] || mkdir -p "$ZSH_CACHE_DIR"

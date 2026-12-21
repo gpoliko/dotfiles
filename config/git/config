@@ -6,5 +6,7 @@
 [delta]
 	navigate = true
 	line-numbers = true
+[include]
+	path = tokyonight_night.gitconfig
 [merge]
 	conflictStyle = zdiff3

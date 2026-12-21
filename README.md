@@ -28,4 +28,7 @@ Mac has none, and copies the public key so you can add it to GitHub.
 
 To go back to base only, delete `miserc.local.toml`. Apps already installed stay installed.
 
+The theme is Tokyo Night (night), using the theme files from
+[folke/tokyonight.nvim](https://github.com/folke/tokyonight.nvim) (Apache 2.0).
+
 Containers use Colima: run `colima start`, then `docker` and `docker-compose` as usual.

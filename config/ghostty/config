@@ -11,8 +11,7 @@ font-size = 14
 # === Window Appearance ===
 # ==========================
 # Window colors
-background = #000000
-foreground = #dddddd
+theme = tokyonight_night
 
 # Background image
 # window-background-image = /Users/giovanni/Downloads/japanese-background.png

@@ -54,6 +54,12 @@ adopt = true # never replace an app that is already installed
 "~/.config/zsh/git-aliases.zsh" = { source = "config/zsh/git-aliases.zsh" }
 "~/.config/starship.toml" = { source = "config/starship/starship.toml" }
 "~/.config/git/config" = { source = "config/git/config" }
+# Tokyo Night theme files (Ghostty's is inside config/ghostty)
+"~/.config/git/tokyonight_night.gitconfig" = { source = "config/git/tokyonight_night.gitconfig" }
+"~/.config/lazygit/tokyonight_night.yml" = { source = "config/lazygit/tokyonight_night.yml" }
+"~/.config/fzf/tokyonight_night.sh" = { source = "config/fzf/tokyonight_night.sh" }
+"~/.config/bat/themes/tokyonight_night.tmTheme" = { source = "config/bat/themes/tokyonight_night.tmTheme" }
+"~/.config/eza/theme.yml" = { source = "config/eza/theme.yml" }
 "~/.config/nvim" = { source = "config/nvim" }
 "~/.config/ghostty" = { source = "config/ghostty" }
 "~/Library/Application Support/lazygit/config.yml" = { source = "config/lazygit/config.yml" }

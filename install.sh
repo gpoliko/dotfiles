@@ -99,6 +99,9 @@ main() {
     mise bootstrap
   fi
 
+  # bat (and delta) only see the Tokyo Night theme after bat rebuilds its cache.
+  mise exec -- bat cache --build >/dev/null || echo "Could not build bat's theme cache; bat and delta will use their default colours."
+
   setup_ssh "$repo"
 
   echo "Done. Open a new terminal. Start containers with: colima start"
