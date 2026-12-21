@@ -1,0 +1,12 @@
+# Work layer: ./install.sh work
+# Only what differs from config.toml. Redefine a [dotfiles] path to swap a config.
+
+[tools]
+# pulumi = "latest"
+# doppler = "latest"
+
+[bootstrap.packages]
+# "brew-cask:slack" = "latest"
+# "brew-cask:gcloud-cli" = "latest"
+# "brew-cask:bruno" = "latest"
+# "brew-cask:beekeeper-studio" = "latest"

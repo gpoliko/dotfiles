@@ -1,0 +1,199 @@
+# Ghostty Configuration for MacBook Pro
+# Migrated from Kitty configuration
+
+# =========================
+# === Font Configuration ===
+# =========================
+font-family = FiraCode Nerd Font Mono
+font-size = 14
+
+# ==========================
+# === Window Appearance ===
+# ==========================
+# Window colors
+background = #000000
+foreground = #dddddd
+
+# Background image
+# window-background-image = /Users/giovanni/Downloads/japanese-background.png
+# window-background-image-scale = fill
+background-opacity = 0.7
+# background-tint = 0.98
+# background-tint-gaps = 0.6
+
+# Window dimensions
+window-padding-x = 10
+window-padding-y = 10
+window-theme = dark
+window-decoration = client
+
+# Window border
+# window-border-width = 2
+split-divider-color = #9b59b6
+
+# ========================
+# === Tab Bar Settings ===
+# ========================
+# tab-bar-show = true
+# tab-bar-position = bottom
+# tab-bar-style = powerline
+# tab-bar-min-tabs = 2
+# tab-bar-edge-padding = 7
+
+# Tab colors 
+# tab-bar-background-color = #232634
+# tab-active-background-color = #CA9EE6
+# tab-active-foreground-color = #232634
+# tab-inactive-background-color = #292C3C
+# tab-inactive-foreground-color = #C6D0F5
+
+# ========================
+# === Cursor Settings ===
+# ========================
+cursor-style = block
+# cursor-style-unfocused = hollow
+
+# =========================
+# === Mouse Behavior ===
+# =========================
+mouse-hide-while-typing = true
+
+# ==========================
+# === Terminal Settings ===
+# ==========================
+# Scrollback
+scrollback-limit = 2000
+
+# Layout (Ghostty's Tiles is similar to Kitty's Tall layout)
+# workspace-default-layout = Tiles
+
+# Shell integration for working directory tracking and prompt detection
+shell-integration = zsh
+# shell-integration-features = prompt-detection,current-dir,cursor,title
+
+# Term settings
+# term = xterm-kitty
+
+# ==========================
+# === Session Management ===
+# ==========================
+# Note: Verify this path is correct for your system
+# startup-command = source ./flicket-startup.conf
+
+# ========================
+# === Clipboard Setup ===
+# ========================
+clipboard-read = ask
+clipboard-write = allow
+copy-on-select = false
+
+# =======================
+# === Split Settings ===
+# =======================
+unfocused-split-opacity = 0.9
+
+# =======================
+# === macOS Options ===
+# =======================
+macos-titlebar-style = transparent
+macos-option-as-alt = true
+macos-window-shadow = true
+
+# Quit when last window closes (common macOS behavior)
+quit-after-last-window-closed = false
+
+# =======================
+# === Key Bindings ===
+# =======================
+# Tab navigation (Option + number) - keeping this from your Kitty config
+# keybind = alt+1=select_tab(0)
+# keybind = alt+2=select_tab(1)
+# keybind = alt+3=select_tab(2)
+# keybind = alt+4=select_tab(3)
+
+# Window/Tab management - using macOS CMD key instead of Ctrl+Shift
+keybind = cmd+enter=new_window
+keybind = cmd+t=new_tab
+keybind = cmd+w=close_surface
+keybind = shift+cmd+w=close_window
+
+# Tab navigation
+keybind = shift+cmd+right=next_tab
+keybind = shift+cmd+left=previous_tab
+keybind = cmd+1=goto_tab:1
+keybind = cmd+2=goto_tab:2
+keybind = cmd+3=goto_tab:3
+keybind = cmd+4=goto_tab:4
+keybind = cmd+5=goto_tab:5
+keybind = cmd+6=goto_tab:6
+keybind = cmd+7=goto_tab:7
+keybind = cmd+8=goto_tab:8
+keybind = cmd+9=goto_tab:9
+
+# Splits
+keybind = cmd+d=new_split:right
+keybind = shift+cmd+d=new_split:down
+keybind = cmd+up=goto_split:up
+keybind = cmd+down=goto_split:down
+keybind = cmd+left=goto_split:left
+keybind = cmd+right=goto_split:right
+
+# Fullscreen/maximize
+keybind = ctrl+cmd+f=toggle_fullscreen
+
+# Configuration
+keybind = cmd+,=open_config
+keybind = ctrl+cmd+r=reload_config
+
+# Font size
+# keybind = cmd+plus=increase_font_size
+# keybind = cmd+equal=increase_font_size
+# keybind = cmd+minus=decrease_font_size
+keybind = cmd+0=reset_font_size
+
+# Copy/Paste - standard macOS shortcuts
+keybind = cmd+c=copy_to_clipboard
+keybind = cmd+v=paste_from_clipboard
+
+# Scrolling
+keybind = cmd+page_up=scroll_page_up
+keybind = cmd+page_down=scroll_page_down
+keybind = cmd+home=scroll_to_top
+keybind = cmd+end=scroll_to_bottom
+keybind = cmd+z=jump_to_prompt:-1
+keybind = cmd+x=jump_to_prompt:1
+
+# Select all
+keybind = cmd+a=select_all
+
+# Window focus cycling (cmd+`) - similar to macOS app window cycling
+# keybind = cmd+grave_accent=next_window
+
+# Clear screen - using macOS Terminal-like shortcut
+keybind = cmd+k=clear_screen
+
+# =========================
+# === Advanced Settings ===
+# =========================
+confirm-close-surface = true
+resize-overlay-duration = 750ms
+alpha-blending = linear-corrected
+
+# Auto update settings - good for macOS
+auto-update = check
+
+# =========================
+# === Terminal Behavior ===
+# =========================
+# Bell
+# bell = visual
+
+# Clipboard Protection
+clipboard-paste-protection = true
+
+# Window state saving - common for macOS apps
+window-save-state = always
+
+# Enable common macOS behaviors for a more native feel
+window-inherit-working-directory = true
+window-inherit-font-size = true

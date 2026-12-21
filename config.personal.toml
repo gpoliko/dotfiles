@@ -1,0 +1,7 @@
+# Personal layer: ./install.sh personal
+
+[bootstrap.packages]
+# "brew-cask:spotify" = "latest"
+# "brew-cask:stremio" = "latest"
+# "brew-cask:anytype" = "latest"
+# "brew-cask:utm" = "latest"

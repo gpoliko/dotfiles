@@ -1,0 +1,41 @@
+export EDITOR="nvim"
+
+# Oh My Zsh
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="robbyrussell"
+plugins=(git)
+[ -f "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
+
+# History
+HISTSIZE=10000
+SAVEHIST=10000
+HISTFILE="$HOME/.zsh_history"
+setopt HIST_FCNTL_LOCK HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+unsetopt HIST_EXPIRE_DUPS_FIRST EXTENDED_HISTORY
+
+# Tools
+command -v mise >/dev/null && eval "$(mise activate zsh)"
+
+# Shell
+alias c="clear"
+alias cat="bat"
+alias ls="eza -laH --git"
+alias cls="c; ls"
+alias tre="eza --tree -a -I 'node_modules|.git' --group-directories-first"
+alias ct="c; tre"
+alias v="nvim"
+
+# Containers
+alias dcd="docker-compose down"
+alias fdsup="docker-compose up db redis storage -d"
+
+# Edit this setup
+alias mifig="v ~/.config/mise/config.toml"
+alias vimfig="v ~/.config/nvim"
+alias gtfig="v ~/.config/ghostty/config"
+alias zshfig="v ~/.zshrc.local"
+alias zshme="source ~/.zshrc"
+
+# Machine-only settings and secrets, not in git
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+true

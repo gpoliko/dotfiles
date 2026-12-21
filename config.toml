@@ -1,0 +1,49 @@
+# Base layer: always on. Global mise config (~/.config/mise links to this repo).
+# Uncomment a line to add something, then run ./install.sh
+
+[tools]
+node = "lts"
+pnpm = "latest"
+python = "3.12"
+neovim = "latest"
+lazygit = "latest"
+fzf = "latest"
+ripgrep = "latest"
+fd = "latest"
+bat = "latest"
+# go = "latest"
+# rust = "stable"
+# ruby = "latest"
+# tmux = "latest"
+
+[bootstrap.packages]
+"brew:eza" = "latest"
+# Containers: Colima runs the VM, docker/compose/buildx are only the CLIs
+"brew:colima" = "latest"
+"brew:docker" = "latest"
+"brew:docker-compose" = "latest"
+"brew:docker-buildx" = "latest"
+# Apps
+"brew-cask:ghostty" = "latest"
+"brew-cask:font-fira-code-nerd-font" = "latest" # used by config/ghostty
+# "brew-cask:visual-studio-code" = "latest"
+# "brew-cask:zen" = "latest"
+# "brew-cask:claude" = "latest"
+# "brew-cask:chatgpt" = "latest"
+
+[bootstrap.brew]
+adopt = true # never replace an app that is already installed
+
+[bootstrap.repos]
+"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
+
+# Sources are relative to this file. These are links, so edits apply immediately.
+[dotfiles]
+"~/.zshenv" = { source = "config/zsh/zshenv" }
+"~/.zprofile" = { source = "config/zsh/zprofile" }
+"~/.zshrc" = { source = "config/zsh/zshrc" }
+"~/.config/nvim" = { source = "config/nvim" }
+"~/.config/ghostty" = { source = "config/ghostty" }
+"~/Library/Application Support/lazygit/config.yml" = { source = "config/lazygit/config.yml" }
+# Merged, because docker and colima also write to this file
+"~/.docker/config.json/plugins" = { source = "config/docker/plugins.json", merge = true }
