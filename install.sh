@@ -72,6 +72,11 @@ main() {
     exit 0
   fi
 
+  # Creating /opt/homebrew needs your password, which needs a terminal to ask in.
+  if [ ! -d /opt/homebrew ] && [ ! -t 1 ] && ! sudo -n true 2>/dev/null; then
+    die "the first install must run in a terminal window, so it can ask for your password"
+  fi
+
   # Link this repo as mise's global config.
   local link="$HOME/.config/mise"
   mkdir -p "$HOME/.config"
