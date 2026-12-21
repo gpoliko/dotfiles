@@ -42,15 +42,24 @@ main() {
   done
 
   export PATH="$HOME/.local/bin:$PATH"
+  local mise="mise"
   if ! command -v mise >/dev/null; then
-    [ -z "$dry_run" ] || die "a dry run needs mise. Install it first: curl -fsSL https://mise.run | sh"
-    curl -fsSL https://mise.run | sh
+    if [ -n "$dry_run" ]; then
+      # Preview with a temporary copy of mise, removed afterwards.
+      preview_tmp="$(mktemp -d)"
+      trap 'rm -rf "$preview_tmp"' EXIT
+      mise="$preview_tmp/mise"
+      curl -fsSL https://mise.run | MISE_INSTALL_PATH="$mise" MISE_INSTALL_HELP=0 sh
+      export MISE_DATA_DIR="$preview_tmp/data" MISE_CACHE_DIR="$preview_tmp/cache" MISE_STATE_DIR="$preview_tmp/state"
+    else
+      curl -fsSL https://mise.run | MISE_INSTALL_HELP=0 sh
+    fi
   fi
 
   [ -z "$layers" ] || export MISE_ENV="$layers"
 
   if [ -n "$dry_run" ]; then
-    MISE_CONFIG_DIR="$repo" mise bootstrap --dry-run
+    MISE_CONFIG_DIR="$repo" "$mise" bootstrap --dry-run
     exit 0
   fi
 

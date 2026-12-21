@@ -15,7 +15,7 @@ Mac has none, and copies the public key so you can add it to GitHub.
 ## Everyday use
 
 ```bash
-./install.sh --dry-run        # preview (needs mise installed)
+./install.sh --dry-run        # preview, installs nothing
 ./install.sh                  # base setup
 ./install.sh work             # base + work, remembered for next time
 ./install.sh work,personal    # combine layers
