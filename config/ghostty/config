@@ -16,7 +16,7 @@ theme = tokyonight_night
 # Background image
 # window-background-image = /Users/giovanni/Downloads/japanese-background.png
 # window-background-image-scale = fill
-background-opacity = 0.7
+background-opacity = 0.90
 # background-tint = 0.98
 # background-tint-gaps = 0.6
 
