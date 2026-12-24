@@ -22,7 +22,7 @@ starship = "latest"    # prompt
 zoxide = "latest"      # z <folder>
 atuin = "latest"       # history search on Ctrl-R
 # go = "latest"
-# rust = "stable"
+rust = "stable"
 # ruby = "latest"
 # tmux = "latest"
 
