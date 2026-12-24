@@ -4,6 +4,7 @@
 [tools]
 node = "lts"
 pnpm = "latest"
+bun = "latest"         # `bun link` and `bun add -g` put commands in ~/.bun/bin (on PATH in config/zsh)
 python = "3.12"
 neovim = "latest"
 lazygit = "latest"

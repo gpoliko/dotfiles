@@ -1,3 +1,3 @@
 # Read by every zsh, so tools are found in all windows and scripts.
 typeset -U path
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"

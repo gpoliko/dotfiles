@@ -1,4 +1,4 @@
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 
 # Shims let editors and other non-interactive programs find mise tools
 command -v mise >/dev/null && eval "$(mise activate zsh --shims)"
